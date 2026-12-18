@@ -18,8 +18,14 @@ window.WF = {
   CHECKLIST_PDF: '/assets/sme-automation-checklist.pdf',
 };
 
+// Site root. Always '/' on workflash.in; a copy of the site in a sub-folder sets
+// <html data-root="../"> (or similar) so links built by script still work there.
+window.WF.root = document.documentElement.getAttribute('data-root') || '/';
+window.WF.url = (p) => window.WF.root + String(p).replace(/^\//, '');
+
 (() => {
   const WF = window.WF;
+  const U = WF.url;
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -28,8 +34,16 @@ window.WF = {
     get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
-  const isHome = !!document.getElementById('home');
-  const home = (hash) => (isHome ? hash : '/' + hash);   // '#quote' on the home page, '/#quote' elsewhere
+  const PATH = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+
+  // Old one-page links (e.g. ads or bookmarks to workflash.in/#quote) now open the right page.
+  const OLD_HASH = {
+    '#services': '/services.html', '#departments': '/services.html#departments', '#industries': '/industries.html',
+    '#projects': '/projects.html', '#solutions': '/pricing.html', '#journey': '/pricing.html#journey',
+    '#roi': '/roi.html', '#assessment': '/assessment.html', '#python-lab': '/python-lab.html',
+    '#checklist': '/checklist.html', '#about': '/about.html', '#faq': '/contact.html#faq', '#quote': '/contact.html',
+  };
+  if (PATH === '/' && OLD_HASH[location.hash]) location.replace(U(OLD_HASH[location.hash]) + location.search);
 
   // =========================================================
   // Cookie consent (Google Consent Mode v2)
@@ -147,11 +161,11 @@ window.WF = {
   // =========================================================
   const nav = document.getElementById('nav');
   const navLinks = document.getElementById('navLinks');
-  const svcLink = navLinks && [...navLinks.querySelectorAll('a')].find((a) => /#services$/.test(a.getAttribute('href')));
+  const svcLink = navLinks && [...navLinks.querySelectorAll('a')].find((a) => /(#services|\/services\.html)$/.test(a.getAttribute('href')));
   if (svcLink) {
     const chev = '<svg class="mm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     const arrow = '<svg class="mm-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const col = (title, items) => `<div class="mm-col"><h6>${title}</h6>${items.map(([href, t, d]) => `<a href="${href}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</a>`).join('')}</div>`;
+    const col = (title, items) => `<div class="mm-col"><h6>${title}</h6>${items.map(([href, t, d]) => `<a href="${U(href)}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</a>`).join('')}</div>`;
     const wrap = document.createElement('div');
     wrap.className = 'nav-item has-mega';
     wrap.innerHTML = `
@@ -159,6 +173,7 @@ window.WF = {
       <div class="mega" id="megaServices">
         <div class="container mega-inner">
           ${col('Services', [
+            ['/services.html', 'All capabilities', 'Every layer of automation, one partner'],
             ['/services/whatsapp-automation.html', 'WhatsApp &amp; AI Chatbots', 'Instant replies, catalogues, reminders'],
             ['/services/crm-lead-automation.html', 'CRM &amp; Lead Automation', 'IndiaMART, JustDial, Meta Ads → CRM'],
             ['/services/mis-dashboards-reporting.html', 'MIS &amp; Dashboards', 'Reports that refresh themselves'],
@@ -166,20 +181,21 @@ window.WF = {
             ['/services/ai-agents.html', 'Custom AI Agents', 'Trained on your business data'],
           ])}
           ${col('Live systems', [
-            [home('#projects'), 'Sales CRM'], [home('#projects'), 'Delegation Software'],
-            [home('#projects'), 'Smart Inventory Controller'], [home('#projects'), 'Attendance System'],
+            ['/projects.html#sales-crm', 'Sales CRM'], ['/projects.html#delegation-software', 'Delegation Software'],
+            ['/projects.html#smart-inventory', 'Smart Inventory Controller'], ['/projects.html#attendance-system', 'Attendance System'],
+            ['/services.html#departments', 'Automation by department'],
           ])}
           ${col('Industries', [
-            [home('#industries'), 'Manufacturing'], [home('#industries'), 'Trading &amp; Distribution'],
-            [home('#industries'), 'Real Estate'], [home('#industries'), 'Education &amp; Coaching'],
-            [home('#industries'), 'Clinics, Retail &amp; Services'],
+            ['/industries.html#manufacturing', 'Manufacturing'], ['/industries.html#trading', 'Trading &amp; Distribution'],
+            ['/industries.html#real-estate', 'Real Estate'], ['/industries.html#education', 'Education &amp; Coaching'],
+            ['/industries.html', 'Clinics, Retail &amp; Services'],
           ])}
           <div class="mm-feature">
             <span class="mm-kicker">Free resource</span>
             <b>The SME Automation Checklist</b>
             <p>28 daily tasks your team can stop doing by hand. Free PDF.</p>
-            <a href="${home('#checklist')}" class="mm-cta">Get the checklist ${arrow}</a>
-            <a href="${home('#assessment')}" class="mm-cta alt">Free readiness score ${arrow}</a>
+            <a href="${U('/checklist.html')}" class="mm-cta">Get the checklist ${arrow}</a>
+            <a href="${U('/assessment.html')}" class="mm-cta alt">Free readiness score ${arrow}</a>
           </div>
         </div>
       </div>`;
@@ -212,6 +228,70 @@ window.WF = {
     wrap.querySelectorAll('.mega a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }
 
+  // ---------- Small dropdowns (Tools) ----------
+  document.querySelectorAll('.has-drop').forEach((wrap) => {
+    const trigger = wrap.querySelector('.nav-trigger');
+    const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const mobile = () => window.innerWidth <= 900;
+    let closeT;
+    const setOpen = (open) => { clearTimeout(closeT); wrap.classList.toggle('open', open); trigger.setAttribute('aria-expanded', open); };
+    wrap.addEventListener('mouseenter', () => { if (hoverable.matches && !mobile()) setOpen(true); });
+    wrap.addEventListener('mouseleave', () => { if (hoverable.matches && !mobile()) closeT = setTimeout(() => setOpen(false), 160); });
+    trigger.addEventListener('click', (e) => {
+      if ((!hoverable.matches || mobile()) && !wrap.classList.contains('open')) { e.preventDefault(); setOpen(true); return; }
+      setOpen(false);
+    });
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); setOpen(true); const first = wrap.querySelector('.drop a'); if (first) first.focus(); }
+    });
+    wrap.addEventListener('focusout', (e) => { if (!wrap.contains(e.relatedTarget)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('open')) { setOpen(false); trigger.focus(); } });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  });
+
+  // ---------- Active page in the menu ----------
+  if (navLinks) {
+    const clean = (h) => (h || '').replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    navLinks.querySelectorAll('a[href]').forEach((a) => {
+      if (a.classList.contains('btn') || a.origin !== location.origin) return;
+      const h = clean(a.pathname);
+      const hit = h === PATH || (!h.endsWith('/') && PATH.startsWith(h + '/'));
+      if (hit && !a.closest('.mega')) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+    });
+    const drop = navLinks.querySelector('.has-drop');
+    if (drop && drop.querySelector('.drop a.active')) drop.querySelector('.nav-trigger').classList.add('active');
+    if (/\/services(\/|$)/.test(PATH)) { const t = navLinks.querySelector('.has-mega .nav-trigger'); if (t) t.classList.add('active'); }
+  }
+
+  // ---------- Separate pages: smooth transitions (an interrupted one is not an error) ----------
+  ['pageswap', 'pagereveal'].forEach((ev) => addEventListener(ev, (e) => {
+    const vt = e.viewTransition;
+    if (vt) ['ready', 'finished', 'updateCallbackDone'].forEach((k) => vt[k] && vt[k].catch(() => {}));
+  }));
+
+  // ---------- Separate pages: loading bar + prefetch on hover ----------
+  const bar = document.createElement('div');
+  bar.className = 'page-load';
+  document.body.appendChild(bar);
+  const internal = (a) => a && a.origin === location.origin && !a.hasAttribute('download') && a.target !== '_blank' && a.pathname !== location.pathname && !/\.(pdf|png|jpe?g|webp)$/i.test(a.pathname);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!internal(a) || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    bar.classList.add('go');
+  });
+  addEventListener('pageshow', () => bar.classList.remove('go'));
+  const fetched = new Set();
+  const prefetch = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!internal(a) || fetched.has(a.pathname)) return;
+    fetched.add(a.pathname);
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = a.pathname;
+    document.head.appendChild(l);
+  };
+  document.addEventListener('pointerover', prefetch, { passive: true });
+  document.addEventListener('focusin', prefetch);
+
   // ---------- Navbar (all pages) ----------
   if (nav) {
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
@@ -222,7 +302,7 @@ window.WF = {
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
-    document.querySelectorAll('#navLinks a:not(.nav-trigger)').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
+    document.querySelectorAll('#navLinks a:not(.nav-trigger)').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); if (toggle) toggle.setAttribute('aria-expanded', 'false'); }));
   }
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

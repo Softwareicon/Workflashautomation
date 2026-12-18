@@ -1,5 +1,7 @@
 // =========================================================
-// Workflash Automation – site scripts
+// Workflash Automation – page scripts (all pages)
+// Every block only runs on the page that has its elements, so the same
+// file works for the home page, services, pricing, ROI, contact and the rest.
 // =========================================================
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -7,6 +9,7 @@
   const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
   const icon = (id) => `<svg class="ic"><use href="#i-${id}"/></svg>`;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const { WA_NUMBER, EMAIL, FORM_ENDPOINT } = window.WF;
   const track = window.WF.track;
   const FOUNDED = 2021;
@@ -22,21 +25,40 @@
     try { fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: payload }); } catch (err) {}
   };
 
+  // ---------- Quote form lives on /contact.html ----------
+  // CTAs on other pages hand their context (package, project, ROI result…) to the
+  // contact page through sessionStorage, so the form arrives pre-filled.
+  const form = $('#quoteForm');
+  const QUOTE_URL = form ? '#quote' : window.WF.url('/contact.html');
+  const PREFILL_KEY = 'wf_prefill';
+  const KINDS = /^(ROI estimate|Automation readiness score|Interested in Level|Interested in: |Industry: )/;
+  const handoff = (patch) => {
+    let p = {};
+    try { p = JSON.parse(sessionStorage.getItem(PREFILL_KEY) || 'null') || {}; } catch (err) {}
+    if (patch.text) {
+      const kind = (patch.text.match(KINDS) || [])[1];
+      const lines = (p.text || '').split('\n').filter((l) => l.trim() && l !== patch.text && !(kind && l.startsWith(kind)));
+      p.text = [patch.text, ...lines].join('\n');
+    }
+    ['project', 'size', 'package'].forEach((k) => { if (patch[k]) p[k] = patch[k]; });
+    try { sessionStorage.setItem(PREFILL_KEY, JSON.stringify(p)); } catch (err) {}
+  };
+
   // ---------- Basics ----------
-  $('#yearsExp').textContent = Math.max(1, new Date().getFullYear() - FOUNDED) + '+';
+  if ($('#yearsExp')) $('#yearsExp').textContent = Math.max(1, new Date().getFullYear() - FOUNDED) + '+';
 
   // ---------- Nav, progress, back-to-top ----------
   const progress = $('#progress');
   const toTop = $('#toTop');
   const onScroll = () => {
     const y = window.scrollY;
-    toTop.classList.toggle('show', y > 900);
+    if (toTop) toTop.classList.toggle('show', y > 900);
     const h = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if (progress) progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
   };
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
-  toTop.addEventListener('click', () => scrollTo({ top: 0 }));
+  if (toTop) toTop.addEventListener('click', () => scrollTo({ top: 0 }));
 
   // Active nav link
   const links = $$('#navLinks a:not(.btn)').filter((l) => /^#[\w-]+$/.test(l.getAttribute('href') || ''));
@@ -71,7 +93,7 @@
   // ---------- Hero: typing rotator ----------
   const words = ['lead follow-ups', 'sales reports', 'invoices & reminders', 'customer support', 'data pipelines in Python', 'entire operations'];
   const rot = $('#rotator');
-  if (!reduceMotion) {
+  if (rot && !reduceMotion) {
     let w = 0, c = words[0].length, deleting = true;
     const type = () => {
       const word = words[w];
@@ -97,7 +119,7 @@
   ];
   const log = $('#consoleLog');
   let li = 0;
-  setInterval(() => {
+  if (log) setInterval(() => {
     const d = new Date();
     const ts = d.toTimeString().slice(0, 8);
     const row = document.createElement('div');
@@ -108,6 +130,7 @@
 
   // ---------- Hero: neural network canvas ----------
   const cv = $('#net');
+  if (cv) {
   const ctx = cv.getContext('2d');
   let pts = [], running = true, W = 0, H = 0;
   const resize = () => {
@@ -143,7 +166,8 @@
   new IntersectionObserver(([e]) => {
     const was = running; running = e.isIntersecting;
     if (running && !was && !reduceMotion) requestAnimationFrame(draw);
-  }).observe($('#home'));
+  }).observe(cv.parentElement);
+  }
 
   // ---------- Automation Journey ----------
   const LEVELS = [
@@ -191,6 +215,7 @@
   const METER_LABELS = ['Manual work automated', 'AI & data intelligence', 'System integration'];
   const levelsEl = $('#levels');
   const panel = $('#levelPanel');
+  if (levelsEl && panel) {
   levelsEl.innerHTML = LEVELS.map((l, i) => `
     <button class="lvl" role="tab" data-i="${i}" aria-selected="false">
       <span class="n">L${i + 1}</span><span><b>${l.name}</b><small>${l.tag}</small></span>
@@ -212,7 +237,7 @@
           </div>
         </div>
         <div class="lp-foot"><span>Typical timeline: <strong>${l.time}</strong></span>
-          <a href="#quote" class="btn btn-primary btn-sm" data-level="${i + 1}">Plan my Level ${i + 1} automation ${icon('arrow')}</a></div>
+          <a href="${QUOTE_URL}" class="btn btn-primary btn-sm" data-level="${i + 1}">Plan my Level ${i + 1} automation ${icon('arrow')}</a></div>
       </div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => $$('.meter b', panel).forEach((b) => { b.style.width = b.dataset.w + '%'; })));
   };
@@ -221,12 +246,16 @@
   // auto-advance until the visitor interacts
   // (disabled on touch screens so the text doesn't change while someone is reading)
   let autoLvl = 0;
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const autoTimer = canHover && !reduceMotion
     ? setInterval(() => { autoLvl = (autoLvl + 1) % LEVELS.length; showLevel(autoLvl); }, 6000)
     : null;
   const stopAuto = () => { if (autoTimer) clearInterval(autoTimer); };
   ['mouseenter', 'focusin', 'pointerdown'].forEach((ev) => $('.journey').addEventListener(ev, stopAuto));
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-level]');
+    if (b) prefill(`Interested in Level ${b.dataset.level}: ${LEVELS[b.dataset.level - 1].name}.`);
+  });
+  }
 
   // ---------- Departments ----------
   const DEPTS = [
@@ -274,6 +303,7 @@
     ] },
   ];
   const tabs = $('#deptTabs'), body = $('#deptBody');
+  if (tabs && body) {
   tabs.innerHTML = DEPTS.map((d, i) => `<button class="dtab" role="tab" data-i="${i}">${icon(d.ic)}${d.name}</button>`).join('');
   const showDept = (i) => {
     $$('.dtab', tabs).forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-selected', k === i); });
@@ -286,10 +316,12 @@
   };
   tabs.addEventListener('click', (e) => { const b = e.target.closest('.dtab'); if (b) showDept(+b.dataset.i); });
   showDept(0);
+  }
 
   // ---------- ROI calculator ----------
   const ids = ['people', 'hours', 'salary', 'auto'];
   let roiSummary = '';
+  if ($('#people')) {
   const fillRange = (el) => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)) * 100 + '%');
   const calc = () => {
     const [people, hours, salary, auto] = ids.map((id) => +$('#' + id).value);
@@ -313,6 +345,7 @@
   };
   ids.forEach((id) => $('#' + id).addEventListener('input', calc));
   calc();
+  }
 
   // ---------- Readiness assessment ----------
   const QUIZ = [
@@ -326,6 +359,7 @@
   const answers = [];
   const qBody = $('#qBody');
   let quizResult = '';
+  if (qBody) {
   const renderQ = (n) => {
     $('#qCount').textContent = `Question ${n + 1} of ${QUIZ.length}`;
     $('#qBar').style.width = (n / QUIZ.length) * 100 + '%';
@@ -354,7 +388,7 @@
           <p>${lvl < 5 ? `Your next milestone is <b>Level ${lvl + 1}: ${next.name}</b>. Here's what we'd automate first:` : 'You are among the most automated businesses. Next focus:'}</p>
           <ul>${recs.map((r) => `<li>${icon('check')}${r}</li>`).join('')}</ul>
           <div class="result-actions">
-            <a href="#quote" class="btn btn-primary" id="quizQuote">Get a quote for this plan ${icon('arrow')}</a>
+            <a href="${QUOTE_URL}" class="btn btn-primary" id="quizQuote">Get a quote for this plan ${icon('arrow')}</a>
             <button class="btn btn-ghost" id="quizRetry">Retake</button>
           </div>
         </div>
@@ -369,9 +403,11 @@
     if (e.target.closest('#quizQuote')) prefill(quizResult);
   });
   renderQ(0);
+  }
 
   // ---------- Python Lab (Pyodide) ----------
   const code = $('#pyCode');
+  if (code) {
   code.value = $('#pySource').textContent.trim();
   code.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
@@ -419,29 +455,35 @@
       runBtn.disabled = false;
     }
   });
+  }
 
-  // ---------- Quote form ----------
-  const form = $('#quoteForm');
+  // ---------- Quote form + hand-offs from other pages ----------
   const note = $('#formNote');
-  let extra = '';
-  const prefill = (text) => {
-    extra = text || '';
-    if (!extra) return;
-    // replace an earlier auto-filled line of the same kind instead of stacking duplicates
-    const kind = (extra.match(/^(ROI estimate|Automation readiness score|Interested in Level|Interested in: |Industry: )/) || [])[1];
-    const lines = form.message.value.split('\n').filter((l) => l.trim() && !(kind && l.startsWith(kind)));
-    form.message.value = [extra, ...lines].join('\n');
+  const tick = (project) => {
+    const box = form && project && $$('input[name=svc]', form).find((c) => c.value === project);
+    if (box) box.checked = true;
   };
-  $('#roiQuote').addEventListener('click', () => prefill(roiSummary));
+  function prefill(text) {
+    if (!text) return;
+    if (!form) { handoff({ text }); return; }
+    // replace an earlier auto-filled line of the same kind instead of stacking duplicates
+    const kind = (text.match(KINDS) || [])[1];
+    const lines = form.message.value.split('\n').filter((l) => l.trim() && l !== text && !(kind && l.startsWith(kind)));
+    form.message.value = [text, ...lines].join('\n');
+  }
+  const roiBtn = $('#roiQuote');
+  if (roiBtn) roiBtn.addEventListener('click', () => prefill(roiSummary));
   $$('[data-size]').forEach((b) => b.addEventListener('click', () => {
+    if (!form) { handoff({ size: b.dataset.size, package: b.dataset.package }); return; }
     form.size.value = b.dataset.size;
     if (b.dataset.package) form.package.value = b.dataset.package;
   }));
   // Live projects: "Get this for my business" ticks the matching checkbox
   $$('[data-project]').forEach((b) => b.addEventListener('click', () => {
-    const box = $$('input[name=svc]', form).find((c) => c.value === b.dataset.project);
-    if (box) box.checked = true;
-    prefill(`Interested in: ${b.dataset.project} (seen in your live projects).`);
+    const text = `Interested in: ${b.dataset.project} (seen in your live projects).`;
+    if (!form) { handoff({ text, project: b.dataset.project }); return; }
+    tick(b.dataset.project);
+    prefill(text);
   }));
   // Live projects: screenshot lightbox
   const lb = $('#lightbox');
@@ -456,22 +498,19 @@
   } else {
     $$('.shot').forEach((b) => b.addEventListener('click', () => window.open(b.dataset.full, '_blank', 'noopener')));
   }
-  panel.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-level]');
-    if (b) prefill(`Interested in Level ${b.dataset.level}: ${LEVELS[b.dataset.level - 1].name}.`);
-  });
-
-  // chat summary handed over from Flash 5.0 on another page
-  try {
-    const pre = JSON.parse(sessionStorage.getItem('wf_prefill') || 'null');
-    if (pre && pre.text) {
-      form.message.value = pre.text + (form.message.value ? '\n' + form.message.value : '');
-      const box = pre.project && $$('input[name=svc]', form).find((c) => c.value === pre.project);
-      if (box) box.checked = true;
-      sessionStorage.removeItem('wf_prefill');
+  // context handed over from another page (pricing, projects, ROI, quiz, Flash 5.0 chat…)
+  if (form) try {
+    const pre = JSON.parse(sessionStorage.getItem(PREFILL_KEY) || 'null');
+    if (pre) {
+      if (pre.text) form.message.value = pre.text + (form.message.value ? '\n' + form.message.value : '');
+      tick(pre.project);
+      if (pre.size) form.size.value = pre.size;
+      if (pre.package) form.package.value = pre.package;
+      sessionStorage.removeItem(PREFILL_KEY);
     }
   } catch (err) {}
 
+  if (form) {
   let via = 'whatsapp';
   $$('button[type=submit]', form).forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
   form.addEventListener('submit', (e) => {
@@ -513,6 +552,7 @@
     note.className = 'form-note';
     note.textContent = 'Thank you! Your request is ready to send. We reply within 24 hours.';
   });
+  }
 
   // ---------- Industries: "Plan for my industry" fills the quote form ----------
   $$('[data-industry]').forEach((b) => b.addEventListener('click', () => {
@@ -591,18 +631,31 @@
           });
           n.replaceWith(frag);
         } else if (n.nodeType === 1 && n.tagName !== 'BR') {
-          n.replaceWith(unit(n.cloneNode(true)));
+          // a highlighted phrase is split word by word too, so long phrases can still wrap on phones
+          const parts = n.textContent.split(/(\s+)/).filter(Boolean);
+          if (!n.children.length && parts.filter((x) => x.trim()).length > 1) {
+            const frag = document.createDocumentFragment();
+            parts.forEach((part) => {
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const c = n.cloneNode(false);
+              c.textContent = part;
+              frag.appendChild(unit(c));
+            });
+            n.replaceWith(frag);
+          } else {
+            n.replaceWith(unit(n.cloneNode(true)));
+          }
         }
       });
       h.classList.add('split');
     };
-    $$('.reveal h2, .head h2').forEach(split);
-    const h1 = $('.hero h1');
-    split(h1);
+    $$('.reveal h2').forEach(split);
+    const h1 = $('.hero h1, .phero h1');
+    if (h1) split(h1);
     setTimeout(() => h1 && h1.classList.add('in'), 150);
 
     // 2) stagger cards inside grids
-    ['.svc-grid', '.tiers', '.projects', '.timeline', '.strip-grid', '.bento'].forEach((sel) => $$(sel).forEach((g) => {
+    ['.svc-grid', '.tiers', '.projects', '.timeline', '.strip-grid', '.bento', '.explore-grid', '.inside-grid'].forEach((sel) => $$(sel).forEach((g) => {
       $$(':scope > .reveal', g).forEach((el, k) => {
         el.style.transitionDelay = Math.min(k, 7) * 90 + 'ms';
         el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
@@ -611,16 +664,16 @@
 
     // 3) spotlight that follows the mouse + gentle 3D tilt on industry tiles
     if (canHover) {
-      $$('.svc, .tier, .project, .ind').forEach((el) => el.addEventListener('pointermove', (e) => {
+      $$('.svc, .tier, .project, .ind, .xcard').forEach((el) => el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
         el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px');
-        if (el.classList.contains('ind')) {
+        if (el.classList.contains('ind') || el.classList.contains('xcard')) {
           el.style.setProperty('--ry', ((x / r.width) - .5) * 6 + 'deg');
           el.style.setProperty('--rx', (.5 - (y / r.height)) * 6 + 'deg');
         }
       }));
-      $$('.ind').forEach((el) => el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }));
+      $$('.ind, .xcard').forEach((el) => el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }));
     }
 
     // 4) hero drift + 5) timeline fill, in one scroll handler
@@ -630,11 +683,11 @@
     const onMotionScroll = () => {
       ticking = false;
       const y = scrollY;
-      if (innerWidth > 900 && y < innerHeight * 1.2) {
+      if (heroCopy && heroVis && innerWidth > 900 && y < innerHeight * 1.2) {
         heroCopy.style.translate = `0 ${y * 0.16}px`;
         heroCopy.style.opacity = Math.max(0, 1 - y / (innerHeight * 0.95)).toFixed(3);
         heroVis.style.translate = `0 ${y * 0.07}px`;
-      } else if (innerWidth <= 900) {
+      } else if (heroCopy && heroVis && innerWidth <= 900) {
         heroCopy.style.translate = heroVis.style.translate = heroCopy.style.opacity = '';
       }
       if (tl) {
