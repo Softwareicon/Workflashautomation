@@ -1,0 +1,11 @@
+{
+  "name": "workflash-scene3d",
+  "private": true,
+  "description": "Builds js/scene3d.js (the 3D automation scenes) from scene3d.src.js",
+  "scripts": {
+    "build": "esbuild scene3d.src.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --external:https://cdn.jsdelivr.net/* --banner:js=\"/*! Workflash 3D scenes. Uses three.js r187 from jsDelivr (MIT License, (c) 2010-2025 three.js authors) */\" --outfile=../../js/scene3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
