@@ -9,7 +9,9 @@
   const WA = WF.WA_NUMBER || '919354676636';
   const PATH = location.pathname;
   const IS_HOME = PATH === '/' || /\/index\.html$/.test(PATH);
-  const QUOTE = IS_HOME ? '#quote' : '/#quote';
+  const IS_CONTACT = /\/contact(\.html)?$/.test(PATH);
+  const U = WF.url || ((p) => p);
+  const QUOTE = IS_CONTACT ? '#quote' : U('/contact.html');
   const MAX_HISTORY = 12;
   const AI_TIMEOUT_MS = 20000; // after this the offline brain answers, so nobody waits forever
 
@@ -40,7 +42,7 @@
   const TOPICS = {
     leads: {
       re: /lead|enquir|inquir|india ?mart|just ?dial|meta ad|facebook ad|follow ?-?up|customer|client|sales|crm|conversion|लीड|ग्राहक|फॉलो|बिक्री|सेल्स|इन्क्वायरी|पूछताछ/i,
-      project: 'Sales CRM', pkg: 'medium', link: '/services/crm-lead-automation.html',
+      project: 'Sales CRM', pkg: 'medium', link: U('/services/crm-lead-automation.html'),
       title: { en: 'Sales CRM with automatic lead follow-up', hx: 'Sales CRM + automatic lead follow-up', hi: 'सेल्स CRM + ऑटोमैटिक लीड फॉलो-अप' },
       pts: {
         en: ['IndiaMART, JustDial, Meta and website leads land in one CRM automatically', 'Each lead is assigned to a salesperson and gets an instant WhatsApp reply', 'Follow-up reminders, quotation → order → dispatch tracking and a daily report on WhatsApp'],
@@ -50,7 +52,7 @@
     },
     tasks: {
       re: /task|delegat|deadline|pending|employee|staff|team|kaam|kam nahi|work not|accountab|time par nahi|टास्क|काम|कर्मचारी|स्टाफ|डेडलाइन|समय पर/i,
-      project: 'Delegation Software', pkg: 'medium', link: '/#projects',
+      project: 'Delegation Software', pkg: 'medium', link: U('/projects.html'),
       title: { en: 'Delegation Software for team tasks', hx: 'Team ke kaam ke liye Delegation Software', hi: 'टीम के काम के लिए डेलिगेशन सॉफ्टवेयर' },
       pts: {
         en: ['Assign tasks with deadlines in seconds', 'Automatic follow-ups, so you stop chasing people', 'Weekly MIS score per employee: on time, revised once or twice, overdue'],
@@ -60,7 +62,7 @@
     },
     attendance: {
       re: /attendance|hazri|haziri|salary|payroll|leave|punch|late|absent|chhutti|chutti|छुट्टी|हाजिरी|हाज़िरी|सैलरी|वेतन|अटेंडेंस|तनख्वाह/i,
-      project: 'Attendance System', pkg: 'medium', link: '/#projects',
+      project: 'Attendance System', pkg: 'medium', link: U('/projects.html'),
       title: { en: 'Attendance, leave & salary system', hx: 'Attendance, leave aur salary system', hi: 'अटेंडेंस, छुट्टी और सैलरी सिस्टम' },
       pts: {
         en: ['Staff punch in and out; late, half-day and absent are marked automatically', 'Leave requests and approvals in one place', 'Monthly salary and payout calculated from attendance'],
@@ -70,7 +72,7 @@
     },
     inventory: {
       re: /inventory|stock|purchase|vendor|supplier|raw material|godown|warehouse|maal|rate badh|rate increase|माल|स्टॉक|खरीद|वेंडर|गोदाम|इन्वेंटरी|सप्लायर/i,
-      project: 'Smart Inventory Controller', pkg: 'medium', link: '/#projects',
+      project: 'Smart Inventory Controller', pkg: 'medium', link: U('/projects.html'),
       title: { en: 'Smart Inventory Controller', hx: 'Smart Inventory Controller', hi: 'स्मार्ट इन्वेंटरी कंट्रोलर' },
       pts: {
         en: ['Live stock and valuation from your purchase data', 'Alerts when a vendor charges above the approved rate, with the extra cost in ₹', 'Bulk import from Excel and one-click reports'],
@@ -80,7 +82,7 @@
     },
     reports: {
       re: /report|\bmis\b|dashboard|excel|sheet|analysis|analytics|power ?bi|hisab|hisaab|numbers|रिपोर्ट|डैशबोर्ड|हिसाब|डेटा|एक्सेल/i,
-      project: null, pkg: 'medium', link: '/services/mis-dashboards-reporting.html',
+      project: null, pkg: 'medium', link: U('/services/mis-dashboards-reporting.html'),
       title: { en: 'Automatic MIS reports & live dashboards', hx: 'Automatic MIS reports aur live dashboard', hi: 'ऑटोमैटिक MIS रिपोर्ट और लाइव डैशबोर्ड' },
       pts: {
         en: ['Sales, lead, call and incentive reports that build themselves', 'Live dashboards in Google Sheets, Excel or Power BI', "Yesterday's numbers on your WhatsApp every morning"],
@@ -90,7 +92,7 @@
     },
     whatsapp: {
       re: /whats ?app|reply|replies|message|chat ?bot|broadcast|catalog|व्हाट्सएप|व्हाट्सऐप|मैसेज|जवाब/i,
-      project: null, pkg: 'basic', link: '/services/whatsapp-automation.html',
+      project: null, pkg: 'basic', link: U('/services/whatsapp-automation.html'),
       title: { en: 'WhatsApp automation & chatbot', hx: 'WhatsApp automation aur chatbot', hi: 'WhatsApp ऑटोमेशन और चैटबॉट' },
       pts: {
         en: ['Instant replies with price list, catalogue and FAQs, 24/7', 'Leads saved automatically to your Sheet or CRM', 'Payment reminders and follow-up messages on schedule'],
@@ -100,7 +102,7 @@
     },
     build: {
       re: /website|web ?site|web development|wordpress|woo ?commerce|shopify|e-?commerce|online store|landing page|\bseo\b|digital marketing|google ads|mobile app|\bapps?\b|android|\bios\b|iphone|react native|flutter|app develop|n8n|zapier|make\.com|workflow automation|multi-?agent|\bllms?\b|वेबसाइट|ऐप/i,
-      project: null, pkg: 'medium', link: '/automation.html',
+      project: null, pkg: 'medium', link: U('/automation.html'),
       title: { en: 'Websites, ecommerce, mobile apps & n8n / AI automation', hx: 'Websites, ecommerce, mobile apps & n8n / AI automation', hi: 'Websites, ecommerce, mobile apps & n8n / AI automation' },
       pts: {
         en: ['n8n workflows, LLM / ChatGPT automation and multi-agent AI that connect your CRM, WhatsApp and Sheets', 'Fast websites, WordPress, Shopify and ecommerce stores, plus SEO and digital marketing', 'React Native, Android and iOS apps for customers, staff and dealers'],
@@ -110,7 +112,7 @@
     },
     ai: {
       re: /\bai\b|agent|gpt|chatgpt|artificial|machine learning|एआई/i,
-      project: null, pkg: 'advanced', link: '/services/ai-agents.html',
+      project: null, pkg: 'advanced', link: U('/services/ai-agents.html'),
       title: { en: 'Custom AI agent for your business', hx: 'Aapke business ke liye custom AI agent', hi: 'आपके बिज़नेस के लिए कस्टम AI एजेंट' },
       pts: {
         en: ['Answers customers in their language, trained on your business', 'Drafts quotations and reads invoices and PDFs', 'Important actions still wait for a person to approve'],
@@ -210,8 +212,8 @@
   const cardHTML = (c) => `<div class="flash-card">
       <b class="fc-title">${esc(c.title)}</b>
       <ul>${c.pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
-      ${c.project ? `<a class="fc-live" href="${IS_HOME ? '#projects' : '/#projects'}"><i class="live"></i>${esc(c.liveLabel)}: ${esc(c.project)}</a>` : ''}
-      ${c.link && c.link !== '/#projects' ? `<a class="fc-more" href="${c.link}">Learn more →</a>` : ''}
+      ${c.project ? `<a class="fc-live" href="${U('/projects.html')}"><i class="live"></i>${esc(c.liveLabel)}: ${esc(c.project)}</a>` : ''}
+      ${c.link && c.link !== U('/projects.html') ? `<a class="fc-more" href="${c.link}">Learn more →</a>` : ''}
     </div>`;
   const pkgHTML = (p) => `<div class="flash-card flash-pkg"><small>${esc(p.label)}</small><b>${esc(p.name)}</b><strong>${esc(p.price)}</strong><span>${esc(p.note)}</span></div>`;
   const render = () => {

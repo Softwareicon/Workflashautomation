@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pro.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://workflash.in/"},
@@ -86,6 +87,8 @@
   <symbol id="i-android" viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M5 9a7 7 0 0 1 14 0M8 4 9.5 6.5M16 4l-1.5 2.5M9.5 12.5h.01M14.5 12.5h.01"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16 13.5c0-2.3 1.9-3.3 2-3.4a4.4 4.4 0 0 0-3.4-1.9c-1.5-.1-2.8.9-3.5.9s-1.8-.9-3-.8A4.5 4.5 0 0 0 4.3 11c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2s1.6-.7 3-.7 1.8.7 3 .7 2-1.1 2.8-2.2a9.7 9.7 0 0 0 1.3-2.6 3.9 3.9 0 0 1-2.4-4z"/><path d="M14 5.5A3.6 3.6 0 0 0 15 2a3.7 3.7 0 0 0-2.4 1.3A3.4 3.4 0 0 0 11.7 6.6 3 3 0 0 0 14 5.5z"/></symbol>
 </svg>
+<div class="progress" id="progress"></div>
+
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="/" class="brand" aria-label="Workflash Automation home">
@@ -94,31 +97,45 @@
       <img src="/assets/wordmark.png" alt="Workflash Automation" class="brand-word on-light" width="168" height="40" />
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="/#services">Services</a>
-      <a href="/automation.html" class="active" aria-current="page">Automation</a>
-      <a href="/#industries">Industries</a>
-      <a href="/#projects">Projects</a>
-      <a href="/#solutions">Pricing</a>
-      <a href="/#roi">ROI</a>
-      <a href="/#about">About</a>
-      <a href="/#quote" class="btn btn-primary btn-sm">Get a Quote</a>
+      <a href="/services.html">Services</a>
+      <a href="/automation.html">Automation</a>
+      <a href="/industries.html">Industries</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/pricing.html">Pricing</a>
+      <div class="nav-item has-drop">
+        <a href="/roi.html" class="nav-trigger" aria-expanded="false" aria-haspopup="true">Tools <svg class="mm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="drop">
+          <a href="/roi.html"><svg class="ic"><use href="#i-zap"/></svg><span><b>ROI Calculator</b><small>See what manual work costs you</small></span></a>
+          <a href="/assessment.html"><svg class="ic"><use href="#i-target"/></svg><span><b>Readiness Score</b><small>6 questions, instant automation level</small></span></a>
+          <a href="/python-lab.html"><svg class="ic"><use href="#i-code"/></svg><span><b>Live Python Lab</b><small>Real Python running in your browser</small></span></a>
+          <a href="/checklist.html"><svg class="ic"><use href="#i-download"/></svg><span><b>Free SME Checklist</b><small>28 tasks to automate first (PDF)</small></span></a>
+        </div>
+      </div>
+      <a href="/about.html">About</a>
+      <a href="/contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main>
-<section class="page-hero dark">
+<section class="phero dark phero-sub">
+  <div class="scene3d" data-scene="gears" aria-hidden="true">
+    <div class="scene-hud mono"><span><i class="live"></i>WF-FACTORY · live 3D</span><span data-fps>WebGL</span></div>
+    <span class="scene-hint mono">drag to rotate · click to pulse</span>
+  </div>
   <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Automation</span></nav>
-    <div class="page-hero-ic"><svg class="ic"><use href="#i-cpu"/></svg></div>
-    <h1>AI automation, websites and mobile apps, <span class="grad-text">built by one team</span></h1>
-    <p class="lead">From n8n workflows and multi-agent AI to WordPress, Shopify and Android / iOS apps — everything is connected to your CRM, WhatsApp and data, so it works as one system.</p>
-    <div class="hero-cta">
-      <a href="/#quote" class="btn btn-primary btn-lg">Get a Free Quote <svg class="ic"><use href="#i-arrow"/></svg></a>
-      <a href="https://wa.me/919354676636?text=Hi%20Workflash%2C%20I%20want%20to%20know%20about%20Automation%20%26%20Development." class="btn btn-outline btn-lg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg> Ask on WhatsApp</a>
+    <div class="phero-copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Automation</span></nav>
+      <div class="page-hero-ic"><svg class="ic"><use href="#i-cpu"/></svg></div>
+      <h1>AI automation, websites and mobile apps, <span class="grad-text">built by one team</span></h1>
+      <p class="lead">From n8n workflows and multi-agent AI to WordPress, Shopify and Android / iOS apps — everything is connected to your CRM, WhatsApp and data, so it works as one system.</p>
+      <div class="hero-cta">
+        <a href="/contact.html" class="btn btn-primary btn-lg">Get a Free Quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="https://wa.me/919354676636?text=Hi%20Workflash%2C%20I%20want%20to%20know%20about%20Automation%20%26%20Development." class="btn btn-outline btn-lg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg> Ask on WhatsApp</a>
+      </div>
+      <div class="ax-chips"><a href="#ai-automation">AI Automation</a><a href="#web-development">Website &amp; Ecommerce</a><a href="#mobile-apps">Mobile Apps</a></div>
     </div>
-    <div class="ax-chips"><a href="#ai-automation">AI Automation</a><a href="#web-development">Website &amp; Ecommerce</a><a href="#mobile-apps">Mobile Apps</a></div>
   </div>
 </section>
 <!-- ============ AUTOMATION OVERVIEW ============ -->
@@ -196,19 +213,19 @@
       <p>Workflows and AI agents that read, decide and act across your apps, so repetitive work runs on its own and your team only approves what matters.</p>
       <div class="tools"><span>n8n</span><span>OpenAI GPT</span><span>Claude AI</span><span>LangChain</span><span>Make</span><span>Zapier</span><span>WhatsApp API</span><span>Python</span><span>Vector DB</span></div>
       <div class="hero-cta">
-        <a href="/#quote" class="btn btn-primary" data-interest="AI Automation & AI Agent Development" data-svc="AI Automation (n8n / LLM)">Get a free AI automation plan <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="/contact.html" class="btn btn-primary" data-interest="AI Automation & AI Agent Development" data-svc="AI Automation (n8n / LLM)">Get a free AI automation plan <svg class="ic"><use href="#i-arrow"/></svg></a>
         <a href="https://wa.me/919354676636?text=Hi%20Workflash%2C%20I%20want%20to%20know%20about%20AI%20Automation%20%26%20AI%20Agents." class="btn btn-ghost" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg> WhatsApp</a>
       </div>
     </div>
     <div class="ax-items">
-        <article class="svc ax-item" id="ai-n8n"><div class="svc-ic"><svg class="ic"><use href="#i-flow"/></svg></div><h3>n8n Workflow Automation Services</h3><p>Self-hosted or cloud n8n workflows that connect your CRM, WhatsApp, Google Sheets, email and 400+ apps, with error alerts and run logs.</p><a class="more" href="/#quote" data-interest="n8n Workflow Automation Services" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-llm"><div class="svc-ic"><svg class="ic"><use href="#i-cpu"/></svg></div><h3>Intelligent Automation with LLMs</h3><p>GPT and Claude read emails, enquiries and documents, classify them and pick the next step inside your workflows.</p><a class="more" href="/#quote" data-interest="Intelligent Automation with LLMs" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-chatgpt"><div class="svc-ic"><svg class="ic"><use href="#i-sparkle"/></svg></div><h3>ChatGPT Automation &amp; AI Tools</h3><p>Custom GPTs, prompt libraries and ChatGPT-powered tools for your sales, support, HR and content teams.</p><a class="more" href="/#quote" data-interest="ChatGPT Automation & AI Tools" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-multi"><div class="svc-ic"><svg class="ic"><use href="#i-users"/></svg></div><h3>Multi-agent Collaboration</h3><p>Teams of AI agents (researcher, writer, checker) that hand work to each other, with a person approving key steps.</p><a class="more" href="/#quote" data-interest="Multi-agent Collaboration" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-chatbot"><div class="svc-ic"><svg class="ic"><use href="#i-chat"/></svg></div><h3>AI Chatbots &amp; Voice Agents</h3><p>WhatsApp, website and phone agents that reply in Hindi and English, qualify leads and book meetings 24/7.</p><a class="more" href="/#quote" data-interest="AI Chatbots & Voice Agents" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-rag"><div class="svc-ic"><svg class="ic"><use href="#i-db"/></svg></div><h3>RAG &amp; Knowledge-base AI</h3><p>AI that answers only from your SOPs, catalogues and policies, and shows where each answer came from.</p><a class="more" href="/#quote" data-interest="RAG & Knowledge-base AI" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-zapier"><div class="svc-ic"><svg class="ic"><use href="#i-link"/></svg></div><h3>Make &amp; Zapier Integrations</h3><p>Quick no-code automations, or a move to n8n when task costs grow, without breaking what already works.</p><a class="more" href="/#quote" data-interest="Make & Zapier Integrations" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="ai-support"><div class="svc-ic"><svg class="ic"><use href="#i-shield"/></svg></div><h3>AI Agent Monitoring &amp; Support</h3><p>Cost tracking, accuracy checks, prompt updates and human hand-off rules after go-live.</p><a class="more" href="/#quote" data-interest="AI Agent Monitoring & Support" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-n8n"><div class="svc-ic"><svg class="ic"><use href="#i-flow"/></svg></div><h3>n8n Workflow Automation Services</h3><p>Self-hosted or cloud n8n workflows that connect your CRM, WhatsApp, Google Sheets, email and 400+ apps, with error alerts and run logs.</p><a class="more" href="/contact.html" data-interest="n8n Workflow Automation Services" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-llm"><div class="svc-ic"><svg class="ic"><use href="#i-cpu"/></svg></div><h3>Intelligent Automation with LLMs</h3><p>GPT and Claude read emails, enquiries and documents, classify them and pick the next step inside your workflows.</p><a class="more" href="/contact.html" data-interest="Intelligent Automation with LLMs" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-chatgpt"><div class="svc-ic"><svg class="ic"><use href="#i-sparkle"/></svg></div><h3>ChatGPT Automation &amp; AI Tools</h3><p>Custom GPTs, prompt libraries and ChatGPT-powered tools for your sales, support, HR and content teams.</p><a class="more" href="/contact.html" data-interest="ChatGPT Automation & AI Tools" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-multi"><div class="svc-ic"><svg class="ic"><use href="#i-users"/></svg></div><h3>Multi-agent Collaboration</h3><p>Teams of AI agents (researcher, writer, checker) that hand work to each other, with a person approving key steps.</p><a class="more" href="/contact.html" data-interest="Multi-agent Collaboration" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-chatbot"><div class="svc-ic"><svg class="ic"><use href="#i-chat"/></svg></div><h3>AI Chatbots &amp; Voice Agents</h3><p>WhatsApp, website and phone agents that reply in Hindi and English, qualify leads and book meetings 24/7.</p><a class="more" href="/contact.html" data-interest="AI Chatbots & Voice Agents" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-rag"><div class="svc-ic"><svg class="ic"><use href="#i-db"/></svg></div><h3>RAG &amp; Knowledge-base AI</h3><p>AI that answers only from your SOPs, catalogues and policies, and shows where each answer came from.</p><a class="more" href="/contact.html" data-interest="RAG & Knowledge-base AI" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-zapier"><div class="svc-ic"><svg class="ic"><use href="#i-link"/></svg></div><h3>Make &amp; Zapier Integrations</h3><p>Quick no-code automations, or a move to n8n when task costs grow, without breaking what already works.</p><a class="more" href="/contact.html" data-interest="Make & Zapier Integrations" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="ai-support"><div class="svc-ic"><svg class="ic"><use href="#i-shield"/></svg></div><h3>AI Agent Monitoring &amp; Support</h3><p>Cost tracking, accuracy checks, prompt updates and human hand-off rules after go-live.</p><a class="more" href="/contact.html" data-interest="AI Agent Monitoring & Support" data-svc="AI Automation (n8n / LLM)">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -235,19 +252,19 @@
       <p>Fast, mobile-first websites and online stores that are connected to your CRM, WhatsApp and ads from day one, so every visitor can become a tracked lead or order.</p>
       <div class="tools"><span>HTML / CSS / JS</span><span>WordPress</span><span>WooCommerce</span><span>Shopify</span><span>React / Next.js</span><span>Razorpay</span><span>GA4</span><span>Meta Pixel</span><span>Search Console</span></div>
       <div class="hero-cta">
-        <a href="/#quote" class="btn btn-primary" data-interest="Website & Ecommerce Development" data-svc="Website / Ecommerce">Get a website / store quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="/contact.html" class="btn btn-primary" data-interest="Website & Ecommerce Development" data-svc="Website / Ecommerce">Get a website / store quote <svg class="ic"><use href="#i-arrow"/></svg></a>
         <a href="https://wa.me/919354676636?text=Hi%20Workflash%2C%20I%20want%20to%20know%20about%20Website%20%26%20Ecommerce%20Development." class="btn btn-ghost" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg> WhatsApp</a>
       </div>
     </div>
     <div class="ax-items">
-        <article class="svc ax-item" id="web-dev"><div class="svc-ic"><svg class="ic"><use href="#i-layout"/></svg></div><h3>Website Development</h3><p>Business websites that load fast on any phone, with lead forms going straight into your CRM or Google Sheet.</p><a class="more" href="/#quote" data-interest="Website Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-wp"><div class="svc-ic"><svg class="ic"><use href="#i-pen"/></svg></div><h3>WordPress Development</h3><p>Custom WordPress themes, Elementor builds and plugins, with speed, backups and security hardening.</p><a class="more" href="/#quote" data-interest="WordPress Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-ecom"><div class="svc-ic"><svg class="ic"><use href="#i-cart"/></svg></div><h3>Ecommerce Website Development</h3><p>Online stores with Razorpay / PhonePe payments, shipping, GST invoices and stock that syncs automatically.</p><a class="more" href="/#quote" data-interest="Ecommerce Website Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-dm"><div class="svc-ic"><svg class="ic"><use href="#i-mega"/></svg></div><h3>Digital Marketing</h3><p>SEO, Google and Meta ads, and lead tracking, so you know which rupee of ad spend brought which customer.</p><a class="more" href="/#quote" data-interest="Digital Marketing" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-shopify"><div class="svc-ic"><svg class="ic"><use href="#i-store"/></svg></div><h3>Shopify Store Development</h3><p>Shopify setup, theme customisation, apps and WhatsApp order and abandoned-cart messages.</p><a class="more" href="/#quote" data-interest="Shopify Store Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-funnel"><div class="svc-ic"><svg class="ic"><use href="#i-funnel"/></svg></div><h3>Landing Pages &amp; Sales Funnels</h3><p>Campaign pages built to convert, with UTM tracking and an instant WhatsApp reply for every lead.</p><a class="more" href="/#quote" data-interest="Landing Pages & Sales Funnels" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-seo"><div class="svc-ic"><svg class="ic"><use href="#i-search"/></svg></div><h3>SEO &amp; Google Business Profile</h3><p>Technical and local SEO, schema and Search Console setup, so customers in your city find you first.</p><a class="more" href="/#quote" data-interest="SEO & Google Business Profile" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="web-care"><div class="svc-ic"><svg class="ic"><use href="#i-wrench"/></svg></div><h3>Website Maintenance &amp; Hosting</h3><p>Domain, hosting, SSL, updates, backups and uptime monitoring, all handled for you.</p><a class="more" href="/#quote" data-interest="Website Maintenance & Hosting" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-dev"><div class="svc-ic"><svg class="ic"><use href="#i-layout"/></svg></div><h3>Website Development</h3><p>Business websites that load fast on any phone, with lead forms going straight into your CRM or Google Sheet.</p><a class="more" href="/contact.html" data-interest="Website Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-wp"><div class="svc-ic"><svg class="ic"><use href="#i-pen"/></svg></div><h3>WordPress Development</h3><p>Custom WordPress themes, Elementor builds and plugins, with speed, backups and security hardening.</p><a class="more" href="/contact.html" data-interest="WordPress Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-ecom"><div class="svc-ic"><svg class="ic"><use href="#i-cart"/></svg></div><h3>Ecommerce Website Development</h3><p>Online stores with Razorpay / PhonePe payments, shipping, GST invoices and stock that syncs automatically.</p><a class="more" href="/contact.html" data-interest="Ecommerce Website Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-dm"><div class="svc-ic"><svg class="ic"><use href="#i-mega"/></svg></div><h3>Digital Marketing</h3><p>SEO, Google and Meta ads, and lead tracking, so you know which rupee of ad spend brought which customer.</p><a class="more" href="/contact.html" data-interest="Digital Marketing" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-shopify"><div class="svc-ic"><svg class="ic"><use href="#i-store"/></svg></div><h3>Shopify Store Development</h3><p>Shopify setup, theme customisation, apps and WhatsApp order and abandoned-cart messages.</p><a class="more" href="/contact.html" data-interest="Shopify Store Development" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-funnel"><div class="svc-ic"><svg class="ic"><use href="#i-funnel"/></svg></div><h3>Landing Pages &amp; Sales Funnels</h3><p>Campaign pages built to convert, with UTM tracking and an instant WhatsApp reply for every lead.</p><a class="more" href="/contact.html" data-interest="Landing Pages & Sales Funnels" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-seo"><div class="svc-ic"><svg class="ic"><use href="#i-search"/></svg></div><h3>SEO &amp; Google Business Profile</h3><p>Technical and local SEO, schema and Search Console setup, so customers in your city find you first.</p><a class="more" href="/contact.html" data-interest="SEO & Google Business Profile" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="web-care"><div class="svc-ic"><svg class="ic"><use href="#i-wrench"/></svg></div><h3>Website Maintenance &amp; Hosting</h3><p>Domain, hosting, SSL, updates, backups and uptime monitoring, all handled for you.</p><a class="more" href="/contact.html" data-interest="Website Maintenance & Hosting" data-svc="Website / Ecommerce">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -268,19 +285,19 @@
       <p>Apps for your customers, staff and dealers, from idea and design to Play Store and App Store launch, connected to the systems you already use.</p>
       <div class="tools"><span>React Native</span><span>Flutter</span><span>Kotlin</span><span>Swift</span><span>Firebase</span><span>Node.js</span><span>REST APIs</span><span>Play Console</span><span>App Store Connect</span></div>
       <div class="hero-cta">
-        <a href="/#quote" class="btn btn-primary" data-interest="Mobile Apps Development" data-svc="Mobile App">Get a mobile app quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="/contact.html" class="btn btn-primary" data-interest="Mobile Apps Development" data-svc="Mobile App">Get a mobile app quote <svg class="ic"><use href="#i-arrow"/></svg></a>
         <a href="https://wa.me/919354676636?text=Hi%20Workflash%2C%20I%20want%20to%20know%20about%20Mobile%20App%20Development." class="btn btn-ghost" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg> WhatsApp</a>
       </div>
     </div>
     <div class="ax-items">
-        <article class="svc ax-item" id="app-dev"><div class="svc-ic"><svg class="ic"><use href="#i-mobile"/></svg></div><h3>Mobile App Development</h3><p>Customer, staff and dealer apps for order booking, field visits, attendance, service requests and more.</p><a class="more" href="/#quote" data-interest="Mobile App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-rn"><div class="svc-ic"><svg class="ic"><use href="#i-code"/></svg></div><h3>React Native App Development</h3><p>One codebase for Android and iOS: faster launch, lower cost and easier updates.</p><a class="more" href="/#quote" data-interest="React Native App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-android"><div class="svc-ic"><svg class="ic"><use href="#i-android"/></svg></div><h3>Android App Development</h3><p>Android apps that work on budget phones and patchy networks, published on Google Play.</p><a class="more" href="/#quote" data-interest="Android App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-ios"><div class="svc-ic"><svg class="ic"><use href="#i-apple"/></svg></div><h3>iOS App Development</h3><p>iPhone and iPad apps built to Apple guidelines and taken through App Store review.</p><a class="more" href="/#quote" data-interest="iOS App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-flutter"><div class="svc-ic"><svg class="ic"><use href="#i-layers"/></svg></div><h3>Flutter App Development</h3><p>Smooth cross-platform apps with rich, custom UI from a single Flutter codebase.</p><a class="more" href="/#quote" data-interest="Flutter App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-ux"><div class="svc-ic"><svg class="ic"><use href="#i-pen"/></svg></div><h3>App UI/UX Design</h3><p>Wireframes and clickable prototypes you can test with real users before development starts.</p><a class="more" href="/#quote" data-interest="App UI/UX Design" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-backend"><div class="svc-ic"><svg class="ic"><use href="#i-db"/></svg></div><h3>Backend, APIs &amp; Admin Panel</h3><p>Secure APIs, database and a web admin panel to manage users, orders, stock and reports.</p><a class="more" href="/#quote" data-interest="Backend, APIs & Admin Panel" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
-        <article class="svc ax-item" id="app-care"><div class="svc-ic"><svg class="ic"><use href="#i-headset"/></svg></div><h3>App Maintenance &amp; Support</h3><p>OS updates, bug fixes, crash monitoring and new features after launch.</p><a class="more" href="/#quote" data-interest="App Maintenance & Support" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-dev"><div class="svc-ic"><svg class="ic"><use href="#i-mobile"/></svg></div><h3>Mobile App Development</h3><p>Customer, staff and dealer apps for order booking, field visits, attendance, service requests and more.</p><a class="more" href="/contact.html" data-interest="Mobile App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-rn"><div class="svc-ic"><svg class="ic"><use href="#i-code"/></svg></div><h3>React Native App Development</h3><p>One codebase for Android and iOS: faster launch, lower cost and easier updates.</p><a class="more" href="/contact.html" data-interest="React Native App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-android"><div class="svc-ic"><svg class="ic"><use href="#i-android"/></svg></div><h3>Android App Development</h3><p>Android apps that work on budget phones and patchy networks, published on Google Play.</p><a class="more" href="/contact.html" data-interest="Android App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-ios"><div class="svc-ic"><svg class="ic"><use href="#i-apple"/></svg></div><h3>iOS App Development</h3><p>iPhone and iPad apps built to Apple guidelines and taken through App Store review.</p><a class="more" href="/contact.html" data-interest="iOS App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-flutter"><div class="svc-ic"><svg class="ic"><use href="#i-layers"/></svg></div><h3>Flutter App Development</h3><p>Smooth cross-platform apps with rich, custom UI from a single Flutter codebase.</p><a class="more" href="/contact.html" data-interest="Flutter App Development" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-ux"><div class="svc-ic"><svg class="ic"><use href="#i-pen"/></svg></div><h3>App UI/UX Design</h3><p>Wireframes and clickable prototypes you can test with real users before development starts.</p><a class="more" href="/contact.html" data-interest="App UI/UX Design" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-backend"><div class="svc-ic"><svg class="ic"><use href="#i-db"/></svg></div><h3>Backend, APIs &amp; Admin Panel</h3><p>Secure APIs, database and a web admin panel to manage users, orders, stock and reports.</p><a class="more" href="/contact.html" data-interest="Backend, APIs & Admin Panel" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="svc ax-item" id="app-care"><div class="svc-ic"><svg class="ic"><use href="#i-headset"/></svg></div><h3>App Maintenance &amp; Support</h3><p>OS updates, bug fixes, crash monitoring and new features after launch.</p><a class="more" href="/contact.html" data-interest="App Maintenance & Support" data-svc="Mobile App">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -299,13 +316,15 @@
     <h2>Let's see what we can automate for you</h2>
     <p class="lead" style="margin:16px auto 0">Tell us how your team works today. Within 24 hours you get a clear plan, a fixed quote and the expected savings.</p>
     <p class="quote-hi" style="margin-top:10px">We speak English and Hindi, whichever you prefer.</p>
-    <p class="sp-price">Packages from <b>₹15,000</b> · <a href="/#solutions">See pricing</a> · <a href="/#projects">See live projects</a></p>
+    <p class="sp-price">Packages from <b>₹15,000</b> · <a href="/pricing.html">See pricing</a> · <a href="/projects.html">See live projects</a></p>
     <div class="hero-cta" style="justify-content:center">
-      <a href="/#quote" class="btn btn-primary btn-lg">Get a Free Quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="/contact.html" class="btn btn-primary btn-lg">Get a Free Quote <svg class="ic"><use href="#i-arrow"/></svg></a>
       <a href="https://wa.me/919354676636?text=Hi%20Workflash%2C%20I%20want%20to%20know%20about%20AI%20Agents." class="btn btn-outline btn-lg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whatsapp"/></svg> WhatsApp us</a>
     </div>
   </div>
 </section>
+
+<nav class="pager-sec" aria-label="More pages"><div class="container pager"><a class="prev" href="/services.html"><small>Previous</small><b><svg class="ic"><use href="#i-arrow"/></svg>Services</b><span>Every layer of automation, one partner</span></a><a class="next" href="/industries.html"><small>Next page</small><b>Industries<svg class="ic"><use href="#i-arrow"/></svg></b><span>Automation shaped around your industry</span></a></div></nav>
 </main>
 <footer class="footer">
   <div class="container footer-inner">
@@ -315,18 +334,18 @@
     </div>
     <div>
       <h5>Services</h5>
-      <a href="/services/whatsapp-automation.html">WhatsApp &amp; Chatbots</a><a href="/services/crm-lead-automation.html">CRM &amp; Lead Automation</a><a href="/services/mis-dashboards-reporting.html">MIS &amp; Dashboards</a><a href="/services/python-automation.html">Python Automation</a><a href="/services/ai-agents.html">AI Agents</a>
+      <a href="/services.html">All capabilities</a><a href="/automation.html">AI Automation &amp; Development</a><a href="/services/whatsapp-automation.html">WhatsApp &amp; Chatbots</a><a href="/services/crm-lead-automation.html">CRM &amp; Lead Automation</a><a href="/services/mis-dashboards-reporting.html">MIS &amp; Dashboards</a><a href="/services/python-automation.html">Python Automation</a><a href="/services/ai-agents.html">AI Agents</a>
     </div>
     <div>
       <h5>Explore</h5>
-      <a href="/#projects">Live Projects</a><a href="/#solutions">Pricing</a><a href="/#industries">Industries</a><a href="/#roi">ROI Calculator</a><a href="/#assessment">Readiness Score</a><a href="/#python-lab">Python Lab</a><a href="/#faq">FAQ</a>
+      <a href="/industries.html">Industries</a><a href="/projects.html">Live Projects</a><a href="/pricing.html">Pricing &amp; Journey</a><a href="/roi.html">ROI Calculator</a><a href="/assessment.html">Readiness Score</a><a href="/python-lab.html">Python Lab</a><a href="/checklist.html">Free Checklist</a><a href="/about.html">About</a><a href="/contact.html#faq">FAQ</a>
     </div>
     <div>
       <h5>Contact</h5>
       <a href="tel:+919354676636">+91 93546 76636</a><a href="mailto:Workflashspace@gmail.com">Workflashspace@gmail.com</a>
       <a href="https://www.instagram.com/workflash.tech/" target="_blank" rel="noopener">Instagram: @workflash.tech</a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Kirari%2C%20Nangloi%2C%20Delhi%20110086" target="_blank" rel="noopener" class="f-addr">Head Office: Kirari, Nangloi, Delhi – 110086</a>
-      <a href="/#quote" class="btn btn-primary btn-sm f-cta">Get a Quote</a>
+      <a href="/contact.html" class="btn btn-primary btn-sm f-cta">Get a Quote</a>
     </div>
   </div>
   <div class="container copyright">
@@ -337,7 +356,10 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/919354676636" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-arrow"/></svg></button>
 <script src="/js/site.js"></script>
+<script src="/js/main.js"></script>
+<script type="module" src="/js/scene3d.js"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('[data-interest]');
